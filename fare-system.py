@@ -22,7 +22,7 @@ class Vehicle(ABC):
 
   def set_capacity(self, capacity):
     if type(capacity) is int and capacity > 0:
-      self.__capacity = capacity
+      return self.__capacity == capacity
     else:
       print("Invalid capacity.")            
 
@@ -44,14 +44,20 @@ class Jeepney(Vehicle):
     return self.__route
 
   def set_route(self, route):
-    if type(route) is str:
+    if type(route) is str and len(route) > 0:
       self.__route = route 
     else:
       self.__route = "Route not found"
 
   def compute_fare(self, distance_km):
-    if distance_km == 0:
-      print("Invalid distance")
+    if type(distance_km) is int or type(distance_km) is float:
+      pass
+    else:
+      print("Invalid distance; distance must be a number or a decimal value")
+      return 0
+
+    if distance_km  < 0:
+      print("Invalid distance; distance value must be greater than or equal to 0")
       return 0
     if distance_km <= 4 and distance_km > 0:
       return 13
