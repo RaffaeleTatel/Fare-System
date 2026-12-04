@@ -5,14 +5,14 @@
 from abc import ABC, abstractmethod
 class Vehicle(ABC):
   """Abstract base class for every public vehicle."""
-  
+
   def __init__(self, plate_number, capacity):
     self.__plate_number = plate_number
     self.__capacity = capacity
-    
+
   def get_plate_number(self):
     return self.__plate_number
-    
+
   def set_plate_number(self, plate_number):
     self.__plate_number = plate_number
 
@@ -24,16 +24,16 @@ class Vehicle(ABC):
     if type(capacity) is int and capacity > 0:
       return self.__capacity == capacity
     else:
-      print("Invalid capacity.")            
+      print("Invalid capacity.")
 
   @abstractmethod
   def compute_fare(self, distance_km):
     pass
-    
+
   @abstractmethod
   def describe(self):
     pass
-    
+
 # ===== Jeepney class (Developer A) =====
 class Jeepney(Vehicle):
   def __init__(self, plate_number, capacity, route):
@@ -45,7 +45,7 @@ class Jeepney(Vehicle):
 
   def set_route(self, route):
     if type(route) is str and len(route) > 0:
-      self.__route = route 
+      self.__route = route
     else:
       self.__route = "Route not found"
 
@@ -62,12 +62,12 @@ class Jeepney(Vehicle):
     if distance_km <= 4 and distance_km > 0:
       return 13
     else:
-      return 13 + 1.80*distance_km
+      return 13 + (1.80 * (distance_km - 4))
 
   def describe(self):
     return f"Jeepney {self.get_plate_number()} | Route: {self.get_route()} | Seats: {self.get_capacity()}"
 
 
 # ===== Tricycle class (Developer B) =====
-    
+
 # ===== Test code (Part 6 only) =====
