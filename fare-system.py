@@ -1,8 +1,10 @@
 # CS3 Pair Assessment: Fare System
-# Authors: Raffaele Ethan Drake C. Tatel
+# Authors: Mike Daniel M. Mendez, Raffaele Ethan Drake C. Tatel
 # Section: Cesium
 
 from abc import ABC, abstractmethod
+
+
 class Vehicle(ABC):
   """Abstract base class for every public vehicle."""
 
